@@ -1,0 +1,4 @@
+﻿dxcam
+pydirectinput
+pywin32
+numpy

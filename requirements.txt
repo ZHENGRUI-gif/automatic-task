@@ -2,3 +2,5 @@
 pydirectinput
 pywin32
 numpy
+opencv-python
+pytesseract

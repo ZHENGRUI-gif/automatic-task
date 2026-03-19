@@ -10,9 +10,9 @@ from autoquest_bot.task.state_machine import BotState, StateMachine
 
 
 class TaskExecutor:
-    def __init__(self, profile: RuntimeProfile) -> None:
+    def __init__(self, profile: RuntimeProfile, *, anchors_path: str | None = None) -> None:
         self._profile = profile
-        self._ui = UiDetector()
+        self._ui = UiDetector(profile.vision, anchors_path=anchors_path)
         self._floor = FloorManager()
         self._sm = StateMachine()
         self._combat_step = 0
@@ -57,4 +57,3 @@ class TaskExecutor:
         current_floor = self._floor.get_floor(snapshot) or "F1"
         print(f"[sm] nav floor={current_floor}")
         self._nav.go_to(current_floor=current_floor, target=self._target)
-

@@ -60,3 +60,40 @@ python -m autoquest_bot.main --profile unity_dxcam --window-title "AutoQuest Dem
 - `unity_dxcam` 会按窗口**Client Area**做截图区域；窗口最小化/被遮挡会影响结果。
 - 输入通过 `pydirectinput` 发送给前台窗口；请确保你的 Demo 接收键鼠输入。
 - 这套适配器只用于你自研 Demo，不要用于第三方商业游戏。
+
+## 真实感知驱动（替换 ui_detector 假逻辑）
+
+现在 `autoquest_bot/perception/ui_detector.py` 支持：
+- **楼层识别**：对 `floor_text` ROI 做 OCR（识别 `F1/F2/F3`）
+- **状态识别**：对话/战斗/电梯菜单 用模板匹配（matchTemplate）
+
+你需要做两件事：
+
+1) 复制并修改锚点配置：
+
+- 示例：`config/ui_anchors.example.json`
+- 建议你另存为：`config/ui_anchors.json`
+
+把里面的 ROI 坐标改成你 Unity UI 的固定位置（像素坐标）：
+- `floor_text`
+- `dialog_anchor`
+- `battle_anchor`
+- `elevator_menu_anchor`
+
+2) 准备模板图（PNG）：
+
+按 `config/ui_anchors.json` 里的路径放置：
+- `assets/templates/dialog_anchor.png`
+- `assets/templates/battle_anchor.png`
+- `assets/templates/elevator_menu_anchor.png`
+
+然后运行：
+
+```powershell
+python -m pip install -r requirements.txt
+python -m autoquest_bot.main --profile unity_dxcam --window-title "AutoQuest Demo" --anchors config/ui_anchors.json --tick-hz 10
+```
+
+提示：
+- 模板匹配阈值在 `thresholds`，不够稳就调高或做多模板。
+- OCR 不稳优先缩小 `floor_text` ROI，再调高对比（白字黑底、少动画）。

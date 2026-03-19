@@ -1,0 +1,27 @@
+﻿{
+  "screen": {
+    "width": 1920,
+    "height": 1080
+  },
+  "roi": {
+    "floor_text": [20, 20, 220, 80],
+    "npc_name": [760, 950, 1160, 1030],
+    "dialog_anchor": [1700, 900, 1910, 1060],
+    "battle_anchor": [20, 900, 260, 1060],
+    "elevator_menu_anchor": [600, 200, 1320, 880]
+  },
+  "templates": {
+    "dialog_anchor": "assets/templates/dialog_anchor.png",
+    "battle_anchor": "assets/templates/battle_anchor.png",
+    "elevator_menu_anchor": "assets/templates/elevator_menu_anchor.png"
+  },
+  "thresholds": {
+    "dialog_anchor": 0.85,
+    "battle_anchor": 0.85,
+    "elevator_menu_anchor": 0.85
+  },
+  "ocr": {
+    "lang": "eng",
+    "floor_whitelist": "F0123456789"
+  }
+}

@@ -11,6 +11,11 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--tick-hz", type=float, default=5.0)
     parser.add_argument("--window-title", default="AutoQuest Demo")
     parser.add_argument("--capture-fps", type=int, default=60)
+    parser.add_argument(
+        "--anchors",
+        default=None,
+        help="Path to UI anchors config JSON (ROIs + templates).",
+    )
     return parser
 
 
@@ -23,7 +28,7 @@ def main() -> int:
         capture_fps=args.capture_fps,
     )
     profile = build_profile(cfg)
-    executor = TaskExecutor(profile=profile)
+    executor = TaskExecutor(profile=profile, anchors_path=args.anchors)
 
     tick_s = 1.0 / max(0.5, float(args.tick_hz))
     while True:
